@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key.board | O Teclado do Futuro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* REQUISITO 3: Cores e Estilos Gerais */
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #06b6d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif; /* Fonte aplicada a todo o layout */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-secondary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* --- REQUISITO 1: Secção de Destaque (CSS Grid) --- */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Duas colunas */
+            gap: 4rem;
+            padding: 6rem 5%;
+            align-items: center;
+        }
+
+        /* A imagem está agora na primeira coluna (esquerda) conforme o HTML */
+        .hero-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* O texto está na segunda coluna (direita) */
+        .hero-text h1 {
+            font-size: 3rem; /* REQUISITO 3: Tamanho de texto ajustado */
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-primary);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-primary);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #7c3aed;
+        }
+
+        /* --- REQUISITO 2: Secção de Recursos (Flexbox) --- */
+        .features {
+            display: flex; /* Flexbox para alinhar os elementos lado a lado */
+            padding: 6rem 5%;
+            gap: 4rem;
+            background-color: var(--surface-color);
+            align-items: center;
+        }
+
+        /* A lista de recursos ocupa a esquerda (flex: 1 e ordem no HTML) */
+        .features-list {
+            flex: 1; 
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-secondary);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .feature-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            color: var(--text-muted);
+        }
+
+        /* A imagem ocupa a direita (flex: 1) */
+        .features-image {
+            flex: 1;
+        }
+
+        .features-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1rem;
+
+            }
+        /* --- REQUISITO 4: Responsividade para Celulares e Tablets --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr; /* Colapsa o Grid para 1 coluna no telemóvel */
+                text-align: center;
+                padding: 3rem 5%;
+            }
+
+            /* No telemóvel, é comum colocar o texto acima da imagem para contexto */
+            .hero-text {
+                order: 1;
+            }
+            .hero-image {
+                order: 2;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .features {
+                flex-direction: column; /* Altera o Flexbox para empilhar verticalmente */
+                padding: 3rem 5%;
+            }
+
+            .features-list {
+                order: 2; /* No telemóvel, a imagem dos recursos aparece primeiro */
+            }
+            
+            .features-image {
+                order: 1;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title">
+            <div class="logo">Key.board</div>
+        <div class="tagline">teclados para seu conforto</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Vantagens</a></li>
+                <li><a href="#">Comprar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Teclado Mecânico NovaType">
+        </div>
+        <div class="hero-text">
+            <h1>Teclagem rápida,<br><span>conforto absoluto.</span></h1>
+            <p>Veja nossos novos teclados equipados com Switches HiProTech® de última geração desenvolvidos especialmente para programadores e jogadores que passam horas em frente ao ecrã.</p>
+            <a href="#" class="btn">Garantir o meu</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">⚙️</div>
+                <div class="feature-text">
+                    <h3>Atuação Customizável</h3>
+                    <p>Ajuste o ponto de ativação de cada tecla individualmente através do nosso software intuitivo.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h3>Latência Zero</h3>
+                    <p>Tempo de resposta de 0.125ms, garantindo que os seus comandos são executados em tempo real.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌈</div>
+                <div class="feature-text">
+                    <h3>Iluminação Inteligente</h3>
+                    <p>Cores vibrantes que se podem sincronizar com o seu ambiente de desenvolvimento.</p>
+                </div>
+            </div>
+        </div>
+        <div class="features-image">
+            <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=1265&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Detalhe das teclas iluminadas">
+        </div>
+    </section>
+        <footer class="footer">
+            feito por Erick Caique Santos Souza. UNASP
+        </footer>
+</body>
+</html>
